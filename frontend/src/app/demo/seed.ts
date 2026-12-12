@@ -113,8 +113,27 @@ export function seedBank(now: number): BankState {
   for (let d = HISTORY_DAYS; d >= 1; d--) {
     const dayStart = now - d * DAY;
     const date = new Date(dayStart).getDate();
-    const at = (hour: number) => dayStart - (dayStart % DAY) + hour * 3_600_000 + Math.floor(random() * 3_000_000);
+    // Times only move forward, so ledger ids and timestamps agree and statement days never interleave.
+    let clock = dayStart - (dayStart % DAY);
+    const at = (hour: number) => {
+      const wanted = dayStart - (dayStart % DAY) + hour * 3_600_000 + Math.floor(random() * 3_000_000);
+      clock = Math.max(wanted, clock + 600_000);
+      return clock;
+    };
 
+    if (d % 9 === 0) {
+      transfer(5, 2, 4_000_000, at(2), {
+        status: 'DECLINED',
+        riskScore: 0.86,
+        completedAt: new Date(at(2)).toISOString(),
+        riskReasons: [
+          'Сумма в 27 раз больше обычной для клиента (1 480 ₽)',
+          'Переводится почти весь доступный остаток',
+          'Ночной перевод (02:00 по Москве)',
+        ],
+        decisionNote: 'Отклонён автоматически: высокий риск мошенничества',
+      });
+    }
     if (date === 5 || date === 20) {
       complete(transfer(SETTLEMENT_ID, 2, 9_500_000, at(7), { description: 'Зарплата' }));
       complete(transfer(SETTLEMENT_ID, 4, 7_800_000, at(7), { description: 'Зарплата' }));
@@ -135,19 +154,6 @@ export function seedBank(now: number): BankState {
           riskScore: Math.round(random() * 150) / 1000,
         }),
       );
-    }
-    if (d % 9 === 0) {
-      transfer(5, 2, 4_000_000, at(2), {
-        status: 'DECLINED',
-        riskScore: 0.86,
-        completedAt: new Date(at(2)).toISOString(),
-        riskReasons: [
-          'Сумма в 27 раз больше обычной для клиента (1 480 ₽)',
-          'Переводится почти весь доступный остаток',
-          'Ночной перевод (02:00 по Москве)',
-        ],
-        decisionNote: 'Отклонён автоматически: высокий риск мошенничества',
-      });
     }
     if (d % 13 === 0 && balance(4) > 3_000_000) {
       const t = transfer(4, 5, 2_600_000, at(13), {

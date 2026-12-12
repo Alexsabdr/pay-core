@@ -71,3 +71,15 @@ describe('DemoBank', () => {
     expect((await bank.reconciliation()).consistent).toBe(true);
   });
 });
+
+describe('DemoBank history', () => {
+  it('posts entries in time order, so statement days do not interleave', async () => {
+    localStorage.clear();
+    const bank = new DemoBank(() => NOW);
+    await as(bank, 'anna');
+    const [main] = await bank.accounts();
+    const { items } = await bank.statement(main.id);
+    const times = items.map((i) => Date.parse(i.postedAt));
+    expect(times).toEqual([...times].sort((a, b) => b - a));
+  });
+});
