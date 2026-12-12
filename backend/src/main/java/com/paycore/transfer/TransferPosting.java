@@ -39,6 +39,8 @@ public class TransferPosting {
         AccountLocks.Pair pair = locks.lock(transfer.getFromAccountId(), transfer.getToAccountId());
         ensureActive(pair);
         transfer.assessed(risk.score(), risk.reasons());
+        // The row must exist before its ledger entries reference it.
+        transfers.saveAndFlush(transfer);
         poster.post(transfer, pair.from(), pair.to(), false, now);
         transfer.complete(now);
         return saveWithEvent(transfer, now);

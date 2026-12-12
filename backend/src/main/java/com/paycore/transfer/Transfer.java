@@ -62,7 +62,7 @@ public class Transfer {
     private Instant completedAt;
 
     @Version
-    private long version;
+    private Long version;
 
     protected Transfer() {}
 

@@ -44,6 +44,7 @@ public class DepositService {
         pair.to().ensureActive();
         Transfer transfer = new Transfer(settlementId, accountId, amount, pair.to().getCurrency(),
                 description, TransferKind.DEPOSIT, initiatedBy, now);
+        transfers.saveAndFlush(transfer);
         poster.post(transfer, pair.from(), pair.to(), false, now);
         transfer.complete(now);
         Transfer saved = transfers.save(transfer);
