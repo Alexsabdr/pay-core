@@ -1,0 +1,66 @@
+.meter {
+  display: grid;
+  gap: 6px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.value {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.scale {
+  position: relative;
+  display: flex;
+  height: 22px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.zone {
+  position: relative;
+  border-left: 1px solid var(--line);
+  background: repeating-linear-gradient(90deg, transparent 0 5px, var(--line) 5px 6px) top / 100% 6px no-repeat;
+}
+
+.zone:nth-child(2) {
+  background-color: var(--amber-soft);
+}
+
+.zone:nth-child(3) {
+  background-color: var(--red-soft);
+}
+
+.zoneLabel {
+  position: absolute;
+  bottom: 0;
+  left: 6px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.needle {
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 29px;
+  margin-left: -1px;
+  background: var(--ink);
+  transition: left 0.4s;
+}
+
+.needle::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -4px;
+  border: 5px solid transparent;
+  border-top-color: var(--ink);
+}
