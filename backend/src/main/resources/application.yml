@@ -42,3 +42,5 @@ paycore:
     max-attempts: 8
     webhook-url: ${WEBHOOK_URL:}
     webhook-secret: ${WEBHOOK_SECRET:local-webhook-secret}
+  # Creates demo users and accounts in an empty database.
+  demo-data: ${DEMO_DATA:true}
