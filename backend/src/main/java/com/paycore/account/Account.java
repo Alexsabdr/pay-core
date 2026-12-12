@@ -80,7 +80,7 @@ public class Account {
         if (status != AccountStatus.ACTIVE) throw new AccountBlockedException(number);
     }
 
-    void debit(long amount) {
+    public void debit(long amount) {
         requirePositive(amount);
         if (kind == AccountKind.CLIENT && available() < amount) {
             throw new InsufficientFundsException(number, available(), amount);
@@ -89,14 +89,14 @@ public class Account {
     }
 
     /** Spends money that was reserved earlier: the check was already done when it was reserved. */
-    void debitReserved(long amount) {
+    public void debitReserved(long amount) {
         requirePositive(amount);
         if (reserved < amount) throw new IllegalStateException("Reserve is smaller than the amount on " + number);
         reserved -= amount;
         balance -= amount;
     }
 
-    void credit(long amount) {
+    public void credit(long amount) {
         requirePositive(amount);
         balance += amount;
     }
