@@ -1,0 +1,44 @@
+.block {
+  display: grid;
+  gap: 8px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 116px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border-left: 3px solid currentColor;
+}
+
+.amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.red {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.what,
+.side {
+  color: var(--ink);
+}
+
+.note,
+.when {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.side {
+  text-align: right;
+}
