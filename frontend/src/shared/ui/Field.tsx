@@ -1,19 +1,19 @@
 import { useId, type InputHTMLAttributes, type ReactNode } from 'react';
 import styles from './Field.module.css';
 
-type Props = InputHTMLAttributes<HTMLInputElement> & {
+type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
   label: string;
   hint?: ReactNode;
   error?: string | null;
   suffix?: ReactNode;
-  size?: 'normal' | 'large';
+  look?: 'normal' | 'large';
 };
 
-export function Field({ label, hint, error, suffix, size = 'normal', className, ...input }: Props) {
+export function Field({ label, hint, error, suffix, look = 'normal', className, ...input }: Props) {
   const id = useId();
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   return (
-    <div className={`${styles.field} ${styles[size]} ${error ? styles.invalid : ''} ${className ?? ''}`}>
+    <div className={`${styles.field} ${styles[look]} ${error ? styles.invalid : ''} ${className ?? ''}`}>
       <label htmlFor={id} className={styles.label}>
         {label}
       </label>
