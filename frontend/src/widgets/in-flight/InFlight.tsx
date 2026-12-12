@@ -16,10 +16,14 @@ export function InFlight() {
     queryKey: transferKeys.recent,
     queryFn: () => api().transfers(50),
     refetchInterval: 15_000,
+    select: (list) => {
+      const since = Date.now() - WEEK;
+      return list.filter(
+        (t) => t.status === 'PENDING_REVIEW' || (t.status === 'DECLINED' && Date.parse(t.createdAt) > since),
+      );
+    },
   });
-  const items = (data ?? []).filter(
-    (t) => t.status === 'PENDING_REVIEW' || (t.status === 'DECLINED' && Date.now() - Date.parse(t.createdAt) < WEEK),
-  );
+  const items = data ?? [];
   if (items.length === 0) return null;
 
   return (
