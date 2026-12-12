@@ -1,0 +1,49 @@
+/*
+ * Paycore looks like the paper side of a bank: a statement printed on sage paper, amounts set in a book serif,
+ * accounts drawn as banknotes with their own engraved rosette. One green for money coming in,
+ * amber for "waiting", brick red for "refused" — nothing else is coloured.
+ */
+:root,
+[data-theme='light'] {
+  --paper: #eef1ec;
+  --surface: #f8f9f6;
+  --surface-2: #e3e8e2;
+  --ink: #10261d;
+  --muted: #5b6b62;
+  --line: #cfd8d1;
+  --green: #1d6b47;
+  --green-soft: #dcebe1;
+  --amber: #9a5f0c;
+  --amber-soft: #f4e6cc;
+  --red: #a3312a;
+  --red-soft: #f5dcd8;
+  --note-from: #12382a;
+  --note-to: #1f5040;
+  --note-ink: #e9f1ec;
+  --note-line: rgb(233 241 236 / 0.22);
+  --focus: #1d6b47;
+  --radius: 6px;
+  --serif: 'Literata Variable', Georgia, serif;
+  --sans: 'Golos Text', system-ui, sans-serif;
+  --mono: 'PT Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --paper: #0b1611;
+  --surface: #112019;
+  --surface-2: #182b22;
+  --ink: #e2ebe5;
+  --muted: #8ea398;
+  --line: #233a2f;
+  --green: #63c191;
+  --green-soft: #173527;
+  --amber: #e0a54b;
+  --amber-soft: #352812;
+  --red: #ef8077;
+  --red-soft: #3a1b18;
+  --note-from: #0f2c21;
+  --note-to: #1a4535;
+  --focus: #63c191;
+  color-scheme: dark;
+}
