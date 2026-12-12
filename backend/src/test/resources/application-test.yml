@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:paycore;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;LOCK_TIMEOUT=10000
+    username: sa
+    password:
+
+paycore:
+  demo-data: false
+  antifraud:
+    enabled: false
+    fallback-limit-minor: 1000000
+  outbox:
+    poll-interval: 1h
