@@ -1,0 +1,99 @@
+.figure {
+  margin: 0;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.caption strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.chart {
+  width: 100%;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-dasharray: 2 4;
+}
+
+.bar {
+  fill: var(--ink);
+  opacity: 0.82;
+}
+
+.today {
+  fill: var(--green);
+}
+
+.declined {
+  fill: var(--red);
+}
+
+.day,
+.weekday {
+  font-size: 10px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+.weekend {
+  fill: var(--red);
+}
+
+.legend {
+  display: flex;
+  gap: 18px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legendBar,
+.legendDot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  vertical-align: -1px;
+  background: var(--ink);
+}
+
+.legendDot {
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.health {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.check dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.check dd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 0;
+}
+
+.detail {
+  font-size: 13px;
+}
