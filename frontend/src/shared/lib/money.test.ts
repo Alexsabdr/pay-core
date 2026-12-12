@@ -3,13 +3,13 @@ import { formatAccountNumber, formatMoney, MINUS, parseAmount, splitMoney } from
 
 describe('money', () => {
   it('formats kopecks as rubles', () => {
-    expect(formatMoney(123456)).toBe('1 234,56 ₽');
-    expect(formatMoney(-5)).toBe(`${MINUS}0,05 ₽`);
-    expect(formatMoney(100, 'RUB', { signed: true })).toBe('+1,00 ₽');
+    expect(formatMoney(123456)).toBe('1\u00a0234,56\u00a0₽');
+    expect(formatMoney(-5)).toBe(`${MINUS}0,05\u00a0₽`);
+    expect(formatMoney(100, 'RUB', { signed: true })).toBe('+1,00\u00a0₽');
   });
 
   it('splits rubles and kopecks', () => {
-    expect(splitMoney(-1234567)).toEqual({ sign: MINUS, whole: '12 345', fraction: '67' });
+    expect(splitMoney(-1234567)).toEqual({ sign: MINUS, whole: '12\u00a0345', fraction: '67' });
   });
 
   it('parses user input without floating point', () => {

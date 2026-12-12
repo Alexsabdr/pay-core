@@ -10,7 +10,7 @@ export const MINUS = '−';
 export function formatMoney(minor: number, currency = 'RUB', options: { signed?: boolean } = {}): string {
   const sign = minor < 0 ? MINUS : options.signed && minor > 0 ? '+' : '';
   const symbol = currency === 'RUB' ? '₽' : currency;
-  return `${sign}${groups.format(Math.abs(minor) / 100)} ${symbol}`;
+  return `${sign}${groups.format(Math.abs(minor) / 100)}\u00a0${symbol}`;
 }
 
 /** Splits for typography: the rubles big, the kopecks small. */
@@ -25,7 +25,7 @@ export function splitMoney(minor: number): { sign: string; whole: string; fracti
 
 /** "1 234,5" or "1234.50" → 123450. Returns null for anything that is not a positive amount with ≤ 2 decimals. */
 export function parseAmount(text: string): number | null {
-  const cleaned = text.replace(/[\s ₽]/g, '').replace(',', '.');
+  const cleaned = text.replace(/[\s\u00a0₽]/g, '').replace(',', '.');
   const match = /^(\d{1,12})(?:\.(\d{0,2}))?$/.exec(cleaned);
   if (!match) return null;
   const minor = Number(match[1]) * 100 + Number((match[2] ?? '').padEnd(2, '0'));
