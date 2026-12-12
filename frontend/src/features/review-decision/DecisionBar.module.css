@@ -1,0 +1,51 @@
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.quick {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reason {
+  padding: 2px 9px;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  background: none;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.reason:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.note {
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.required {
+  border-color: var(--red);
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.error {
+  grid-column: 1 / -1;
+  color: var(--red);
+  font-size: 13px;
+}
