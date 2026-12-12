@@ -4,7 +4,11 @@
   gap: 18px;
   flex: 1;
   padding: 22px 28px 28px;
-  overflow-y: auto;
+  overflow: hidden auto;
+}
+
+.body > * {
+  min-width: 0;
 }
 
 .sources {
