@@ -1,0 +1,58 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  border-bottom: 1.5px solid var(--line);
+  transition: border-color 0.15s;
+}
+
+.control:focus-within {
+  border-color: var(--ink);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 17px;
+}
+
+.large .input {
+  height: 64px;
+  font-family: var(--serif);
+  font-size: 40px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.suffix {
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+.hint,
+.error {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 20px;
+}
+
+.invalid .control {
+  border-color: var(--red);
+}
+
+.error {
+  color: var(--red);
+}

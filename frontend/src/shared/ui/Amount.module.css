@@ -1,0 +1,39 @@
+.amount {
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.fraction {
+  font-size: 0.62em;
+  vertical-align: 0.42em;
+  margin-left: 1px;
+}
+
+.currency {
+  margin-left: 0.22em;
+  font-size: 0.8em;
+}
+
+.small {
+  font-size: 15px;
+}
+
+.medium {
+  font-size: 18px;
+}
+
+.large {
+  font-size: 30px;
+}
+
+.hero {
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.income {
+  color: var(--green);
+}
