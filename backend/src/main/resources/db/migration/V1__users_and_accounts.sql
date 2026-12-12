@@ -15,7 +15,7 @@ CREATE TABLE accounts (
     owner_id       BIGINT REFERENCES users (id),
     kind           VARCHAR(16)  NOT NULL,
     title          VARCHAR(64)  NOT NULL,
-    currency       CHAR(3)      NOT NULL,
+    currency       VARCHAR(3)      NOT NULL,
     balance_minor  BIGINT       NOT NULL DEFAULT 0,
     reserved_minor BIGINT       NOT NULL DEFAULT 0,
     status         VARCHAR(16)  NOT NULL,

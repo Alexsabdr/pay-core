@@ -3,7 +3,7 @@ CREATE TABLE transfers (
     from_account_id BIGINT       NOT NULL REFERENCES accounts (id),
     to_account_id   BIGINT       NOT NULL REFERENCES accounts (id),
     amount_minor    BIGINT       NOT NULL,
-    currency        CHAR(3)      NOT NULL,
+    currency        VARCHAR(3)      NOT NULL,
     description     VARCHAR(140),
     kind            VARCHAR(16)  NOT NULL,
     status          VARCHAR(16)  NOT NULL,
