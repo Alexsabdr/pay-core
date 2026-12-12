@@ -1,0 +1,43 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 56px;
+  align-items: start;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 34px;
+}
+
+.count {
+  color: var(--amber);
+}
+
+.side {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 32px;
+}
+
+.sideTitle {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+@media (max-width: 1000px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    position: static;
+  }
+}
