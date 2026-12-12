@@ -1,5 +1,6 @@
 package com.paycore.ledger;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.paycore.account.Account;
 import com.paycore.account.AccountRepository;
 import java.util.List;
@@ -26,6 +27,7 @@ public class ReconciliationService {
     public record Mismatch(String accountNumber, long balance, long ledgerTotal) {}
 
     public record Report(long ledgerTotal, int accountsChecked, List<Mismatch> mismatches) {
+        @JsonProperty
         public boolean consistent() {
             return ledgerTotal == 0 && mismatches.isEmpty();
         }
