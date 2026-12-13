@@ -1,0 +1,48 @@
+# Whole stack on one machine: docker compose up --build, then open http://localhost:8082
+# Demo users are created on first start: anna, ivan, olga (clients) and analyst, password "demo".
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: paycore
+      POSTGRES_USER: paycore
+      POSTGRES_PASSWORD: paycore
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paycore"]
+      interval: 5s
+      retries: 10
+
+  antifraud:
+    build: ./antifraud
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 6
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/paycore
+      DB_USER: paycore
+      DB_PASSWORD: paycore
+      JWT_SECRET: compose-only-secret-change-me-0123456789abcdef
+      ANTIFRAUD_ENABLED: "true"
+      ANTIFRAUD_URL: http://antifraud:8000
+      ALLOWED_ORIGINS: http://localhost:8082
+    depends_on:
+      postgres:
+        condition: service_healthy
+      antifraud:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8082:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
